@@ -152,7 +152,9 @@ module ethernet_test_top (
     wire        ad_sample_ack;
     wire        adc_capture_busy;
 
-    adc_pingpong_bram u_adc_pingpong_bram (
+    adc_pingpong_bram #(
+        .ADC_OFFSET_BINARY (1)
+    ) u_adc_pingpong_bram (
         .adc_clk         (clk_100mhz),
         .net_clk         (gmii_tx_clk),
         .rst_n           (eth_rst_n & clk_100m_locked),

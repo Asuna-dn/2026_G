@@ -5,7 +5,10 @@
 // by the Ethernet transmitter. A toggle synchronizer publishes each completed
 // bank atomically, so the reader never sees a bank that is still being written.
 module adc_pingpong_bram #(
-    parameter integer BANK_DEPTH = 16384
+    parameter integer BANK_DEPTH = 16384,
+    // Most parallel ADCs encode bipolar input as offset binary. Set to zero
+    // only when the ADC already outputs 16-bit two's-complement samples.
+    parameter integer ADC_OFFSET_BINARY = 1
 ) (
     input  wire        adc_clk,
     input  wire        net_clk,
@@ -49,9 +52,11 @@ module adc_pingpong_bram #(
 
     // ADC input register improves the I/O-to-BRAM path and matches the test
     // project's same-edge sampling model.
+    wire [15:0] adc_signed_data = ADC_OFFSET_BINARY ?
+        {~adc_data[15], adc_data[14:0]} : adc_data;
     reg [15:0] adc_data_q;
     always @(posedge adc_clk) begin
-        adc_data_q <= adc_data;
+        adc_data_q <= adc_signed_data;
     end
 
     always @(posedge adc_clk) begin

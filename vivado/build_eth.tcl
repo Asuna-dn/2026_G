@@ -65,6 +65,10 @@ if {[llength [get_ips -quiet clk_adc_100M]] == 0} {
 }
 generate_target all [get_ips clk_adc_100M]
 export_ip_user_files -of_objects [get_ips clk_adc_100M] -no_script -sync -force -quiet
+if {[llength [get_ips -quiet ila_0]] == 1} {
+    generate_target all [get_ips ila_0]
+    export_ip_user_files -of_objects [get_ips ila_0] -no_script -sync -force -quiet
+}
 update_compile_order -fileset sources_1
 
 reset_run synth_1

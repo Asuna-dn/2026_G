@@ -7,6 +7,7 @@ set src_dir    [file join $eth_dir ETH.srcs sources_1 new]
 set xdc_file   [file join $eth_dir ETH.srcs constrs_1 new ethernet_test.xdc]
 set clk_xci    [file join $eth_dir ETH.srcs sources_1 ip clk_200M clk_200M clk_200M.xci]
 set adc_clk_xci [file join $eth_dir ETH.srcs sources_1 ip clk_adc_100M clk_adc_100M clk_adc_100M.xci]
+set ila_xci    [file join $eth_dir ETH.srcs sources_1 ip ila_0 ila_0.xci]
 set build_dir  [file join $eth_dir tcl_build]
 set report_dir [file join $build_dir reports]
 set xpm_memory [file normalize [file join $::env(XILINX_VIVADO) data ip xpm xpm_memory hdl xpm_memory.sv]]
@@ -31,15 +32,21 @@ if {![file exists $clk_xci]} {
 if {![file exists $adc_clk_xci]} {
     error "ADC Clocking Wizard XCI is missing: $adc_clk_xci. Run configure_eth_ips.tcl first."
 }
+if {![file exists $ila_xci]} {
+    error "ILA XCI is missing: $ila_xci"
+}
 
 read_verilog -sv -library xpm $xpm_memory
 read_verilog $rtl_files
 read_ip $clk_xci
 read_ip $adc_clk_xci
+read_ip $ila_xci
 generate_target all [get_ips clk_200M]
 synth_ip [get_ips clk_200M]
 generate_target all [get_ips clk_adc_100M]
 synth_ip [get_ips clk_adc_100M]
+generate_target all [get_ips ila_0]
+synth_ip [get_ips ila_0]
 read_xdc $xdc_file
 
 synth_design -top ethernet_test_top -part xc7a35tfgg484-2
