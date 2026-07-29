@@ -21,6 +21,7 @@ sudo ip neigh flush dev "$IFACE" || true
 echo "Starting FPGA UDP client..."
 cd "$PROJECT_DIR"
 python3 new.py
+python3 read_fixed_samples.py
 
 echo
 read -r -p "Program exited. Press Enter to close..."

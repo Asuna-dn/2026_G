@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=FPGA Waveform Viewer
+Comment=Receive and display FPGA UDP waveform samples
+TryExec=python3
+Exec=python3 /home/asuna/Proj/2026_G/Pi/fpga_waveform_gui.py
+Path=/home/asuna/Proj/2026_G/Pi
+Terminal=false
+Icon=utilities-terminal
+Categories=Development;Engineering;
+StartupNotify=true

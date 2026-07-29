@@ -1,0 +1,21 @@
++=======================+=======================+=======================================================+
+| Launch Setup Clock    | Launch Hold Clock     | Pin                                                   |
++=======================+=======================+=======================================================+
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[12]/D |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_toggle_net_ff1_reg/D    |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[9]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[2]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_bank_net_ff1_reg/D      |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[6]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[3]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[0]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[10]/D |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[13]/D |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[4]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[5]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[8]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[11]/D |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[7]/D  |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[14]/D |
+| clk_out1_clk_adc_100M | clk_out1_clk_adc_100M | u_adc_pingpong_bram/completed_words_net_ff1_reg[1]/D  |
++-----------------------+-----------------------+-------------------------------------------------------+

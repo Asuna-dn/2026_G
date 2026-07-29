@@ -34,7 +34,10 @@ module ethernet_test_top (
 
     input  wire [3:0] rgmii_rxd,
     input  wire       rgmii_rxctl,
-    input  wire       rgmii_rxc
+    input  wire       rgmii_rxc,
+
+    input  wire [15:0] ADC_data,
+    output wire        ADC_clk
 );
 
     /*
@@ -47,6 +50,8 @@ module ethernet_test_top (
     // RGMII input-delay group is calibrated before Ethernet traffic starts.
     wire clk_200mhz;
     wire clk_200m_locked;
+    wire clk_100mhz;
+    wire clk_100m_locked;
     wire idelay_ready;
 
     clk_200M u_clk_200m (
@@ -55,6 +60,15 @@ module ethernet_test_top (
         .clk_out1 (clk_200mhz),
         .locked   (clk_200m_locked)
     );
+
+    clk_adc_100M u_clk_adc_100m (
+        .clk_in1  (sys_clk),
+        .reset    (~rst_n),
+        .clk_out1 (clk_100mhz),
+        .locked   (clk_100m_locked)
+    );
+
+    assign ADC_clk = clk_100mhz;
 
     (* IODELAY_GROUP = "rgmii_rx_delay" *)
     IDELAYCTRL u_idelayctrl (
@@ -127,15 +141,32 @@ module ethernet_test_top (
         .duplex_mode     (1'b1)
     );
 
-    /*
-     * 暂时没有ADC、DDR和FIFO，因此相关接口固定。
-     *
-     * Ping和UDP查询命令不需要ADC数据FIFO。
-     */
+    /* ADC capture source: two 16384-word BRAM banks alternate ownership. */
+    wire [15:0] fifo_data;
+    wire [11:0] fifo_data_count;
     wire        fifo_rd_en;
     wire        read_req;
     wire        ad_sample_req;
     wire [31:0] sample_len;
+    wire        read_req_ack;
+    wire        ad_sample_ack;
+    wire        adc_capture_busy;
+
+    adc_pingpong_bram u_adc_pingpong_bram (
+        .adc_clk         (clk_100mhz),
+        .net_clk         (gmii_tx_clk),
+        .rst_n           (eth_rst_n & clk_100m_locked),
+        .adc_data        (ADC_data),
+        .capture_req     (ad_sample_req),
+        .capture_length  (sample_len),
+        .capture_ack     (ad_sample_ack),
+        .capture_busy    (adc_capture_busy),
+        .read_req        (read_req),
+        .read_req_ack    (read_req_ack),
+        .fifo_rd_en      (fifo_rd_en),
+        .fifo_data       (fifo_data),
+        .fifo_data_count (fifo_data_count)
+    );
 
     eth_top #(
         .LOCAL_IP_ADDR  (32'hC0A80002),      // 192.168.0.2
@@ -149,18 +180,18 @@ module ethernet_test_top (
         /*
          * 当前无ADC数据。
          */
-        .fifo_data       (16'h0000),
-        .fifo_data_count (12'd0),
+        .fifo_data       (fifo_data),
+        .fifo_data_count (fifo_data_count),
         .fifo_rd_en      (fifo_rd_en),
 
         /*
          * 当前不执行采样和BRAM读取请求。
          */
-        .read_req_ack    (1'b0),
+        .read_req_ack    (read_req_ack),
         .read_req        (read_req),
 
         .ad_sample_req   (ad_sample_req),
-        .ad_sample_ack   (1'b0),
+        .ad_sample_ack   (ad_sample_ack),
         .sample_len      (sample_len),
 
         /*
@@ -175,5 +206,17 @@ module ethernet_test_top (
         .gmii_tx_en      (gmii_tx_en),
         .gmii_txd        (gmii_txd)
     );
+
+    // G_v0 drives and samples the ADC bus at 100 MHz.
+    defparam u_eth_top.cmd_inst.SAMPLE_RATE  = 32'd100000000;
+    defparam u_eth_top.cmd_inst.SAMPLE_DEPTH = 32'd16384;
+
+
+ila_0 ila_0 (
+	.clk(clk_100mhz), // input wire clk
+
+
+	.probe0(ADC_data) // input wire [15:0] probe0
+);
 
 endmodule
