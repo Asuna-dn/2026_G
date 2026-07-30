@@ -1,0 +1,205 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+----------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Jul 30 11:06:22 2026
+| Host         : Kirito running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file ethernet_test_top_control_sets_placed.rpt
+| Design       : ethernet_test_top
+| Device       : xc7a35t
+----------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |   127 |
+|    Minimum number of control sets                        |   127 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   108 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |   127 |
+| >= 0 to < 4        |     4 |
+| >= 4 to < 6        |     5 |
+| >= 6 to < 8        |     2 |
+| >= 8 to < 10       |    79 |
+| >= 10 to < 12      |     2 |
+| >= 12 to < 14      |     1 |
+| >= 14 to < 16      |     3 |
+| >= 16              |    31 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              22 |           10 |
+| No           | No                    | Yes                    |             929 |          264 |
+| No           | Yes                   | No                     |              53 |           16 |
+| Yes          | No                    | No                     |               5 |            2 |
+| Yes          | No                    | Yes                    |            1746 |          475 |
+| Yes          | Yes                   | No                     |              49 |           14 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++-------------------------------+--------------------------------------------------------------------------+------------------------------------------------+------------------+----------------+--------------+
+|          Clock Signal         |                               Enable Signal                              |                Set/Reset Signal                | Slice Load Count | Bel Load Count | Bels / Slice |
++-------------------------------+--------------------------------------------------------------------------+------------------------------------------------+------------------+----------------+--------------+
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_adc_pingpong_bram/completion_event_net                                 | u_reset/clear                                  |                1 |              1 |         1.00 |
+|  sys_clk_IBUF_BUFG            |                                                                          |                                                |                1 |              1 |         1.00 |
+|  sys_clk_IBUF_BUFG            |                                                                          | u_reset/cnt[27]_i_1_n_0                        |                1 |              2 |         2.00 |
+|  u_clk_adc_100m/inst/clk_out1 |                                                                          |                                                |                2 |              3 |         1.50 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble_cnt[3]_i_1_n_0                  | u_reset/rst_n_reg_reg_0                        |                1 |              4 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/header_length_buf0                        | u_reset/rst_n_reg_reg_0                        |                2 |              4 |         2.00 |
+|  u_clk_adc_100m/inst/clk_out1 |                                                                          | u_reset/clear                                  |                2 |              5 |         2.50 |
+|  u_clk_adc_100m/inst/clk_out1 | u_adc_pingpong_bram/write_bank_adc_i_1_n_0                               | u_reset/clear                                  |                1 |              5 |         5.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_rgmii_to_gmii/gmii_txd_r_d1[3]_i_1_n_0                                 |                                                |                2 |              5 |         2.50 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/reply_index[5]_i_1_n_0                                | u_reset/rst_n_reg_reg_0                        |                3 |              6 |         2.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/byte_index[5]_i_1_n_0                                 | u_reset/rst_n_reg_reg_0                        |                3 |              6 |         2.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_data_length1                       | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_destination_addr[23]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_destination_addr[15]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_data_length[7]_i_1_n_0             | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_destination_addr[7]_i_1_n_0        | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/net_protocol0                             | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_ip_addr[31]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_ip_addr[7]_i_1_n_0   | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_mac_addr[15]_i_1_n_0 | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_ip_addr[15]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                4 |              8 |         2.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_mac_addr[31]_i_1_n_0 | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_mac_addr[39]_i_1_n_0 | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_ip_addr[23]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_mac_addr[7]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_mac_addr[23]_i_1_n_0 | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_op[7]_i_1_n_0                    | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_ip_addr[31]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_op[15]_i_1_n_0                   | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_ip_addr[15]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_destination_mac_addr[47]_i_1_n_0 | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_ip_addr[23]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_mac_addr[39]_i_1_n_0      | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_mac_addr[31]_i_1_n_0      | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_mac_addr[7]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_mac_addr[23]_i_1_n_0      | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_mac_addr[15]_i_1_n_0      | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_ip_addr[7]_i_1_n_0        | u_reset/rst_n_reg_reg_0                        |                5 |              8 |         1.60 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/arp_rec_source_mac_addr[47]_i_1_n_0      | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_source_addr[19]                    | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_source_addr[11]                    | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_source_addr[27]                    | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_source_addr[3]                     | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/icmp_code[7]_i_1_n_0                            | u_reset/rst_n_reg_reg_0                        |                6 |              8 |         1.33 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/icmp_id[7]_i_1_n_0                              | u_reset/rst_n_reg_reg_0                        |                4 |              8 |         2.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_tx0/mac0/mac_tx_data_tmp[7]_i_1_n_0               | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/icmp_seq[7]_i_1_n_0                             | u_reset/rst_n_reg_reg_0                        |                4 |              8 |         2.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/icmp_seq[15]_i_1_n_0                            | u_reset/rst_n_reg_reg_0                        |                5 |              8 |         1.60 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/p_0_in                                          | u_reset/rst_n_reg_reg_0                        |                4 |              8 |         2.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_arg0[7]_i_1_n_0                               | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_id[31]_i_1_n_0                                | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_arg0[31]_i_1_n_0                              | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_id[23]_i_1_n_0                                | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_magic[23]_i_1_n_0                             | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_magic[31]_i_1_n_0                             | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_arg0[23]_i_1_n_0                              | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_magic[15]_i_1_n_0                             | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_version                                       | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_arg0[15]_i_1_n_0                              | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_id[15]_i_1_n_0                                | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_type                                          | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_id[7]_i_1_n_0                                 | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/request_magic[7]_i_1_n_0                              | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[55]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/fifo_data_tmp[7]_i_1_n_0                             | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/mac_rx_destination_mac_addr[15]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/mac_rx_destination_mac_addr[7]_i_1_n_0   | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[15]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[39]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[47]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/mac_rx_destination_mac_addr[39]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/mac_rx_destination_mac_addr[31]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[23]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[31]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/mac_rx_destination_mac_addr[47]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[63]_i_1_n_0                     | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/preamble[7]_i_1_n_0                      | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/mac_rx_destination_mac_addr[23]_i_1_n_0  | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_check[8]                             | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_check[17]                            | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_check[2]                             | u_reset/rst_n_reg_reg_0                        |                3 |              8 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_check[26]                            | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_rec[8]                               | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_rec[17]                              | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_rec[2]                               | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/crc_rec[26]                              | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/frame_type[11]                           | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/frame_type[3]                            | u_reset/rst_n_reg_reg_0                        |                1 |              8 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_rec_destination_addr[31]_i_1_n_0       | u_reset/rst_n_reg_reg_0                        |                2 |              8 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  |                                                                          | u_rgmii_to_gmii/tx_reset_sync                  |                3 |              9 |         3.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  |                                                                          | u_reset/clear                                  |                4 |             11 |         2.75 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/read_address[10]_i_1_n_0                              | u_reset/rst_n_reg_reg_0                        |                5 |             11 |         2.20 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/state[12]_i_1_n_0                                    | u_reset/rst_n_reg_reg_0                        |                6 |             13 |         2.17 |
+|  u_clk_adc_100m/inst/clk_out1 | u_adc_pingpong_bram/capture_active_adc                                   | u_adc_pingpong_bram/write_index_adc[0]_i_1_n_0 |                4 |             14 |         3.50 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_adc_pingpong_bram/read_index_net[0]_i_2_n_0                            | u_adc_pingpong_bram/read_index_net[0]_i_1_n_0  |                4 |             14 |         3.50 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/udp_cnt_reg[0]_1                                     | u_reset/clear                                  |                4 |             15 |         3.75 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/udp0/udp_rec_data_length[15]_i_1_n_0          | u_reset/rst_n_reg_reg_0                        |                5 |             16 |         3.20 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_tx0/ip0/state_reg[1]_0                            | u_reset/rst_n_reg_reg_0                        |               10 |             16 |         1.60 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/state[11]_i_1_n_0                                    | u_reset/rst_n_reg_reg_0                        |                5 |             16 |         3.20 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/reply_checkout_buf                              | u_reset/rst_n_reg_reg_0                        |                4 |             16 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/check_out[15]_i_1__0_n_0                  | u_reset/rst_n_reg_reg_0                        |                4 |             16 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/ip_total_data_length[15]_i_1_n_0          | u_reset/rst_n_reg_reg_0                        |                3 |             16 |         5.33 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/udp0/udp_data_length                          | u_reset/rst_n_reg_reg_0                        |                5 |             16 |         3.20 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/icmp_data_length                                | u_reset/rst_n_reg_reg_0                        |                6 |             16 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  |                                                                          |                                                |                7 |             18 |         2.57 |
+|  sys_clk_IBUF_BUFG            |                                                                          | u_reset/SR[0]                                  |                6 |             26 |         4.33 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/ip0/checksum_tmp[31]_i_1_n_0                  | u_reset/rst_n_reg_reg_0                        |                8 |             32 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/checksum_tmp                                    | u_reset/rst_n_reg_reg_0                        |               11 |             32 |         2.91 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/E[0]                                     | u_eth_top/mac_inst/mac_rx0/mac0/AS[0]          |                9 |             32 |         3.56 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/mac0/E[0]                                     | u_reset/rst_n_reg_reg_0                        |                4 |             32 |         8.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/udp0/checksum_tmp5[31]_i_1_n_0                | u_reset/rst_n_reg_reg_0                        |                8 |             32 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/udp0/check_out                                | u_reset/rst_n_reg_reg_0                        |                6 |             32 |         5.33 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/ad_req_posedge                                       | u_reset/rst_n_reg_reg_0                        |                8 |             32 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/capture_request_id[31]_i_1_n_0                        | u_reset/rst_n_reg_reg_0                        |                9 |             32 |         3.56 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_tx0/mac0/E[0]                                     | u_eth_top/mac_inst/mac_tx0/mac0/AS[0]          |                8 |             32 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_tx0/mac0/E[0]                                     | u_reset/rst_n_reg_reg_0                        |                6 |             32 |         5.33 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/E[0]                                                  | u_reset/rst_n_reg_reg_0                        |                9 |             32 |         3.56 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/reply_checksum_tmp                              | u_reset/rst_n_reg_reg_0                        |               12 |             32 |         2.67 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/icmp0/check_out                                       | u_reset/rst_n_reg_reg_0                        |                5 |             34 |         6.80 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/cmd_inst/reply_type[1]_i_1_n_0                                 | u_reset/rst_n_reg_reg_0                        |               12 |             37 |         3.08 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/send_cnt[31]_i_1_n_0                                 | u_reset/rst_n_reg_reg_0                        |               11 |             38 |         3.45 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/ctrl_inst/active_frame_id[31]_i_1_n_0                          | u_reset/rst_n_reg_reg_0                        |               16 |             64 |         4.00 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/arp0/E[0]                                     | u_reset/rst_n_reg_reg_0                        |               21 |             80 |         3.81 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_tx0/arp_tx0/arp_tx_ready0                         | u_reset/rst_n_reg_reg_0                        |               19 |             80 |         4.21 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_rx0/udp0/checksum_tmp1[16]_i_1__0_n_0             | u_reset/rst_n_reg_reg_0                        |               25 |             88 |         3.52 |
+|  u_rgmii_to_gmii/gmii_tx_clk  | u_eth_top/mac_inst/mac_tx0/ip0/checksum_tmp2[4]_i_1_n_0                  | u_reset/rst_n_reg_reg_0                        |               30 |            145 |         4.83 |
+|  u_rgmii_to_gmii/gmii_tx_clk  |                                                                          | u_reset/rst_n_reg_reg_0                        |              264 |            929 |         3.52 |
++-------------------------------+--------------------------------------------------------------------------+------------------------------------------------+------------------+----------------+--------------+
+
+

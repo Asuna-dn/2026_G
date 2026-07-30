@@ -1,97 +1,97 @@
-# ------------------------------------------------------------
-# Vivado / FPGA generated files
-# ------------------------------------------------------------
-.Xil/
-*.cache/
-*.hw/
-*.runs/
-*.gen/
-*.sim/
-*.ip_user_files/
-*.srcs/sim_1/
-managed_build/
-tcl_build/
+# # ------------------------------------------------------------
+# # Vivado / FPGA generated files
+# # ------------------------------------------------------------
+# .Xil/
+# *.cache/
+# *.hw/
+# *.runs/
+# *.gen/
+# *.sim/
+# *.ip_user_files/
+# *.srcs/sim_1/
+# managed_build/
+# tcl_build/
 
-# Generated Vivado outputs and reports
-*.bit
-*.bin
-*.dcp
-*.pb
-*.rpt
-*.rpx
-*.wdf
-*.wpc
-*.vdi
-*.vds
-*.jou
-*.log
-*.ltx
-*.wdb
-*.wcfg
-*.ila
-*.xpe
-*.str
-*.backup.jou
+# # Generated Vivado outputs and reports
+# *.bit
+# *.bin
+# *.dcp
+# *.pb
+# *.rpt
+# *.rpx
+# *.wdf
+# *.wpc
+# *.vdi
+# *.vds
+# *.jou
+# *.log
+# *.ltx
+# *.wdb
+# *.wcfg
+# *.ila
+# *.xpe
+# *.str
+# *.backup.jou
 
-# Generated simulator / synthesis files
-*.do
-*.udo
-*.prj
-*.f
-*.xml
-*.opt
-*.vvp
-*.vcd
+# # Generated simulator / synthesis files
+# *.do
+# *.udo
+# *.prj
+# *.f
+# *.xml
+# *.opt
+# *.vvp
+# *.vcd
 
-# Keep hand-written Tcl, shell and batch scripts; ignore generated run folders
-*.runs/
+# # Keep hand-written Tcl, shell and batch scripts; ignore generated run folders
+# *.runs/
 
-# ------------------------------------------------------------
-# Python generated files
-# ------------------------------------------------------------
-__pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+# # ------------------------------------------------------------
+# # Python generated files
+# # ------------------------------------------------------------
+# __pycache__/
+# *.py[cod]
+# *$py.class
+# .pytest_cache/
+# .mypy_cache/
+# .ruff_cache/
 
-# ------------------------------------------------------------
-# IDE / OS files
-# ------------------------------------------------------------
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-.idea/
-*.swp
-*.swo
-Thumbs.db
-Desktop.ini
+# # ------------------------------------------------------------
+# # IDE / OS files
+# # ------------------------------------------------------------
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/tasks.json
+# .idea/
+# *.swp
+# *.swo
+# Thumbs.db
+# Desktop.ini
 
-# Temporary files and local notes
-tmp/
-temp/
-*.tmp
-*.bak
-*.orig
+# # Temporary files and local notes
+# tmp/
+# temp/
+# *.tmp
+# *.bak
+# *.orig
 
-# ------------------------------------------------------------
-# Explicitly keep source and project-definition files
-# ------------------------------------------------------------
-!.gitignore
-!*.v
-!*.vh
-!*.sv
-!*.svh
-!*.vhd
-!*.vhdl
-!*.xdc
-!*.xpr
-!*.xci
-!*.tcl
-!*.py
-!*.c
-!*.h
-!*.cpp
-!*.md
-!*.rst
+# # ------------------------------------------------------------
+# # Explicitly keep source and project-definition files
+# # ------------------------------------------------------------
+# !.gitignore
+# !*.v
+# !*.vh
+# !*.sv
+# !*.svh
+# !*.vhd
+# !*.vhdl
+# !*.xdc
+# !*.xpr
+# !*.xci
+# !*.tcl
+# !*.py
+# !*.c
+# !*.h
+# !*.cpp
+# !*.md
+# !*.rst

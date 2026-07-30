@@ -1,10 +1,10 @@
 -- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
--- Date        : Wed Jul 29 17:33:28 2026
+-- Date        : Thu Jul 30 11:00:48 2026
 -- Host        : Kirito running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode funcsim -rename_top clk_200M -prefix
---               clk_200M_ clk_200M_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim
+--               q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/clk_200M/clk_200M/clk_200M_sim_netlist.vhdl
 -- Design      : clk_200M
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -14,16 +14,16 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity clk_200M_clk_200M_clk_wiz is
+entity clk_200M_clk_wiz is
   port (
     clk_out1 : out STD_LOGIC;
     reset : in STD_LOGIC;
     locked : out STD_LOGIC;
     clk_in1 : in STD_LOGIC
   );
-end clk_200M_clk_200M_clk_wiz;
+end clk_200M_clk_wiz;
 
-architecture STRUCTURE of clk_200M_clk_200M_clk_wiz is
+architecture STRUCTURE of clk_200M_clk_wiz is
   signal clk_in1_clk_200M : STD_LOGIC;
   signal clk_out1_clk_200M : STD_LOGIC;
   signal clkfbout_buf_clk_200M : STD_LOGIC;
@@ -179,7 +179,7 @@ end clk_200M;
 
 architecture STRUCTURE of clk_200M is
 begin
-inst: entity work.clk_200M_clk_200M_clk_wiz
+inst: entity work.clk_200M_clk_wiz
      port map (
       clk_in1 => clk_in1,
       clk_out1 => clk_out1,

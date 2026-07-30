@@ -1,10 +1,10 @@
 // Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-// Date        : Wed Jul 29 17:33:28 2026
+// Date        : Thu Jul 30 11:00:48 2026
 // Host        : Kirito running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode funcsim -rename_top clk_200M -prefix
-//               clk_200M_ clk_200M_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim
+//               q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/clk_200M/clk_200M/clk_200M_sim_netlist.v
 // Design      : clk_200M
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -28,14 +28,14 @@ module clk_200M
   wire locked;
   wire reset;
 
-  clk_200M_clk_200M_clk_wiz inst
+  clk_200M_clk_wiz inst
        (.clk_in1(clk_in1),
         .clk_out1(clk_out1),
         .locked(locked),
         .reset(reset));
 endmodule
 
-module clk_200M_clk_200M_clk_wiz
+module clk_200M_clk_wiz
    (clk_out1,
     reset,
     locked,

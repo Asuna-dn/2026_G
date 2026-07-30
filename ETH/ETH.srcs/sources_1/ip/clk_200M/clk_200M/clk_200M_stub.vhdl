@@ -1,10 +1,10 @@
 -- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
--- Date        : Wed Jul 29 17:33:28 2026
+-- Date        : Thu Jul 30 11:00:48 2026
 -- Host        : Kirito running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode synth_stub -rename_top clk_200M -prefix
---               clk_200M_ clk_200M_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub
+--               q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/clk_200M/clk_200M/clk_200M_stub.vhdl
 -- Design      : clk_200M
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7a35tfgg484-2
