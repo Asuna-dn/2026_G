@@ -70,7 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "clk_adc_100M_synth_1" START { ROLLUP_AUTO }
-set_param xicom.use_bs_reader 1
 set_param ced.repoPaths E:/vivado/donwload/ced_store/Vivado_example_project
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Thu Jul 30 11:07:22 2026
+| Date         : Thu Jul 30 14:09:21 2026
 | Host         : Kirito running 64-bit major release  (build 9200)
 | Command      : report_drc -file ethernet_test_top_drc_routed.rpt -pb ethernet_test_top_drc_routed.pb -rpx ethernet_test_top_drc_routed.rpx
 | Design       : ethernet_test_top
@@ -24,13 +24,15 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max violations: <unlimited>
-             Violations found: 21
-+-----------+----------+----------------------------+------------+
-| Rule      | Severity | Description                | Violations |
-+-----------+----------+----------------------------+------------+
-| CHECK-3   | Warning  | Report rule limit reached  | 1          |
-| REQP-1840 | Warning  | RAMB18 async control check | 20         |
-+-----------+----------+----------------------------+------------+
+             Violations found: 23
++-----------+----------+-------------------------------------+------------+
+| Rule      | Severity | Description                         | Violations |
++-----------+----------+-------------------------------------+------------+
+| CHECK-3   | Warning  | Report rule limit reached           | 1          |
+| REQP-1840 | Warning  | RAMB18 async control check          | 20         |
+| REQP-28   | Advisory | enum_USE_MULT_NONE_connects_CEM_GND | 1          |
+| REQP-30   | Advisory | enum_MREG_0_connects_CEM_GND        | 1          |
++-----------+----------+-------------------------------------+------------+
 
 2. REPORT DETAILS
 -----------------
@@ -137,6 +139,16 @@ Related violations: <none>
 REQP-1840#20 Warning
 RAMB18 async control check  
 The RAMB18E1 u_eth_top/mac_inst/mac_rx0/udp0/udp_receive_ram/ram_reg has an input control pin u_eth_top/mac_inst/mac_rx0/udp0/udp_receive_ram/ram_reg/ADDRARDADDR[13] (net: u_eth_top/mac_inst/mac_rx0/udp0/udp_receive_ram/Q[10]) which is driven by a register (u_eth_top/mac_inst/mac_rx0/udp0/ram_write_addr_reg[10]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+REQP-28#1 Advisory
+enum_USE_MULT_NONE_connects_CEM_GND  
+u_adc_fir_decimator/u_fir_decim_16/U0/i_synth/g_polyphase_decimation.i_polyphase_decimation/g_parallel.g_paths[0].g_accum.i_accum/i_add_accum/g_dsp48.g_dsp48e1.i_dsp48e1: When the DSP48E1 USE_MULT attribute is set to NONE, the CEM input pin should be tied to GND to save power.
+Related violations: <none>
+
+REQP-30#1 Advisory
+enum_MREG_0_connects_CEM_GND  
+u_adc_fir_decimator/u_fir_decim_16/U0/i_synth/g_polyphase_decimation.i_polyphase_decimation/g_parallel.g_paths[0].g_accum.i_accum/i_add_accum/g_dsp48.g_dsp48e1.i_dsp48e1: When the DSP48E1 MREG attribute is set to 0, the CEM input pin should be tied to GND to save power.
 Related violations: <none>
 
 

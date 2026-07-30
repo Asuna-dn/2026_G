@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7a35tfgg484-2" LaunchTime="1785380346">
+<GenRun Id="synth_1" LaunchPart="xc7a35tfgg484-2" LaunchTime="1785391243">
   <File Type="PA-TCL" Name="ethernet_test_top.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="ethernet_test_top_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="ethernet_test_top_reports.tcl"/>
@@ -11,6 +11,13 @@
   <File Type="VDS-TIMING-PB" Name="ethernet_test_top_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
+    <File Path="$PSRCDIR/sources_1/new/adc_fir_decimator.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PSRCDIR/sources_1/new/adc_pingpong_bram.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -61,6 +68,13 @@
       </FileInfo>
     </File>
     <File Path="$PSRCDIR/sources_1/new/mac/eth_top_v1.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/fir_q17_to_int16.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -179,6 +193,12 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/ip/fir_decim_16/fir_130m_decim16_q18.coe">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
       <Option Name="TopModule" Val="ethernet_test_top"/>
@@ -214,4 +234,5 @@
   </Strategy>
   <BlockFileSet Type="BlockSrcs" Name="clk_adc_100M"/>
   <BlockFileSet Type="BlockSrcs" Name="clk_200M"/>
+  <BlockFileSet Type="BlockSrcs" Name="fir_decim_16"/>
 </GenRun>

@@ -2,17 +2,16 @@
 # Vivado v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Thu Jul 30 10:57:07 2026
-# Process ID: 42468
+# Start of session at: Thu Jul 30 13:58:35 2026
+# Process ID: 44860
 # Current directory: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH
-# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent40884 Q:\working\2.0_FPGA_Project\5.final\2026_G\ETH\ETH.xpr
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent21624 Q:\working\2.0_FPGA_Project\5.final\2026_G\ETH\ETH.xpr
 # Log file: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/vivado.log
 # Journal file: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH\vivado.jou
 # Running On: Kirito, OS: Windows, CPU Frequency: 3992 MHz, CPU Physical cores: 16, Host memory: 16419 MB
 #-----------------------------------------------------------
 start_gui
 open_project Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.xpr
-WARNING: [Board 49-91] Board repository path 'E:/vivado/donwload/board_store/xilinx_board_store' does not exist, it will not be used to search board files.
 WARNING: [Board 49-91] Board repository path 'E:/vivado/donwload/board_store/xilinx_board_store' does not exist, it will not be used to search board files.
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:vek280_es:part0:1.0 available at E:/vivado/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vek280/es/1.0/board.xml as part xcve2802-vsvh1760-2lp-e-s-es1 specified in board_part file is either invalid or not available
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:vhk158_es:part0:1.0 available at E:/vivado/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vhk158/es/1.0/board.xml as part xcvh1582-vsva3697-2mp-e-s-es1 specified in board_part file is either invalid or not available
@@ -23,19 +22,32 @@ WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 avail
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at E:/vivado/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670:part0:2.0 available at E:/vivado/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670/2.0/board.xml as part xczu67dr-fsve1156-2-i specified in board_part file is either invalid or not available
 WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at E:/vivado/Vivado/2022.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-91] Board repository path 'E:/vivado/donwload/board_store/xilinx_board_store' does not exist, it will not be used to search board files.
 INFO: [filemgmt 56-3] Default IP Output Path : Could not find the directory 'Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.gen/sources_1'.
 WARNING: [filemgmt 56-3] IPUserFilesDir: Could not find the directory 'Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.ip_user_files'.
 Scanning sources...
 Finished scanning sources
-WARNING: [Project 1-509] GeneratedRun file for 'synth_1' not found
-WARNING: [Project 1-509] GeneratedRun file for 'clk_200M_synth_1' not found
-WARNING: [Project 1-509] GeneratedRun file for 'clk_adc_100M_synth_1' not found
-WARNING: [Project 1-509] GeneratedRun file for 'impl_1' not found
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1704] No user IP repositories specified
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2022.2/data/ip'.
-open_project: Time (s): cpu = 00:00:39 ; elapsed = 00:00:25 . Memory (MB): peak = 1893.289 ; gain = 468.742
+open_project: Time (s): cpu = 00:00:34 ; elapsed = 00:00:16 . Memory (MB): peak = 1751.379 ; gain = 265.129
 update_compile_order -fileset sources_1
+reset_run clk_adc_100M_synth_1
+reset_run synth_1
+launch_runs synth_1 -jobs 8
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: fir_decim_16
+[Thu Jul 30 14:00:43 2026] Launched clk_adc_100M_synth_1, fir_decim_16_synth_1...
+Run output will be captured here:
+clk_adc_100M_synth_1: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/clk_adc_100M_synth_1/runme.log
+fir_decim_16_synth_1: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/fir_decim_16_synth_1/runme.log
+[Thu Jul 30 14:00:44 2026] Launched synth_1...
+Run output will be captured here: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/synth_1/runme.log
+launch_runs impl_1 -jobs 8
+[Thu Jul 30 14:05:53 2026] Launched impl_1...
+Run output will be captured here: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/impl_1/runme.log
+launch_runs impl_1 -to_step write_bitstream -jobs 8
+[Thu Jul 30 14:09:41 2026] Launched impl_1...
+Run output will be captured here: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/impl_1/runme.log
 open_hw_manager
 connect_hw_server -allow_non_jtag
 INFO: [Labtools 27-2285] Connecting to hw_server url TCP:localhost:3121
@@ -59,25 +71,21 @@ INFO: [Labtools 27-2221] Launch Output:
 
 
 
-connect_hw_server: Time (s): cpu = 00:00:02 ; elapsed = 00:00:09 . Memory (MB): peak = 1936.316 ; gain = 11.473
+connect_hw_server: Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 1867.227 ; gain = 14.520
 open_hw_target
 INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
-open_hw_target: Time (s): cpu = 00:00:07 ; elapsed = 00:00:09 . Memory (MB): peak = 4070.402 ; gain = 2134.086
+open_hw_target: Time (s): cpu = 00:00:07 ; elapsed = 00:00:10 . Memory (MB): peak = 4027.434 ; gain = 2160.207
+set_property PROGRAM.FILE {Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/impl_1/ethernet_test_top.bit} [get_hw_devices xc7a35t_0]
 current_hw_device [get_hw_devices xc7a35t_0]
 refresh_hw_device -update_hw_probes false [lindex [get_hw_devices xc7a35t_0] 0]
 INFO: [Labtools 27-1434] Device xc7a35t (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
-launch_runs impl_1 -to_step write_bitstream -jobs 8
-INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'clk_200M'...
-INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'clk_200M'...
-INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'clk_adc_100M'...
-INFO: [IP_Flow 19-1686] Generating 'Implementation' target for IP 'clk_adc_100M'...
-[Thu Jul 30 10:59:07 2026] Launched clk_200M_synth_1, clk_adc_100M_synth_1, synth_1...
-Run output will be captured here:
-clk_200M_synth_1: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/clk_200M_synth_1/runme.log
-clk_adc_100M_synth_1: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/clk_adc_100M_synth_1/runme.log
-synth_1: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/synth_1/runme.log
-[Thu Jul 30 10:59:07 2026] Launched impl_1...
-Run output will be captured here: Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/impl_1/runme.log
+set_property PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property PROGRAM.FILE {Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/impl_1/ethernet_test_top.bit} [get_hw_devices xc7a35t_0]
+program_hw_devices [get_hw_devices xc7a35t_0]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7a35t_0] 0]
+INFO: [Labtools 27-1434] Device xc7a35t (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
 ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210512180081
 INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
 INFO: [Labtools 27-1435] Device xc7a35t (JTAG device index = 0) is not programmed (DONE status = 0).
@@ -96,4 +104,19 @@ program_hw_devices [get_hw_devices xc7a35t_0]
 INFO: [Labtools 27-3164] End of startup status: HIGH
 refresh_hw_device [lindex [get_hw_devices xc7a35t_0] 0]
 INFO: [Labtools 27-1434] Device xc7a35t (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtools 27-1435] Device xc7a35t (JTAG device index = 0) is not programmed (DONE status = 0).
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
+set_property PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property FULL_PROBES.FILE {} [get_hw_devices xc7a35t_0]
+set_property PROGRAM.FILE {Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.runs/impl_1/ethernet_test_top.bit} [get_hw_devices xc7a35t_0]
+program_hw_devices [get_hw_devices xc7a35t_0]
+INFO: [Labtools 27-3164] End of startup status: HIGH
+refresh_hw_device [lindex [get_hw_devices xc7a35t_0] 0]
+INFO: [Labtools 27-1434] Device xc7a35t (JTAG device index = 0) is programmed with a design that has no supported debug core(s) in it.
+ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtoolstcl 44-466] Opening hw_target localhost:3121/xilinx_tcf/Digilent/210512180081
+INFO: [Labtools 27-1435] Device xc7a35t (JTAG device index = 0) is not programmed (DONE status = 0).
+WARNING: [Labtoolstcl 44-129] No matching hw_ila_data was found.
 ERROR: [Labtoolstcl 44-513] HW Target shutdown. Closing target: localhost:3121/xilinx_tcf/Digilent/210512180081

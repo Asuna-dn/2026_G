@@ -98,11 +98,18 @@ def analyze_frame(samples: np.ndarray, calibration: Calibration,
     window = np.hanning(raw.size)
     fft_values = np.fft.rfft(centered * window)
     frequencies = np.fft.rfftfreq(raw.size, 1.0 / SAMPLE_RATE)
+    bin_hz = SAMPLE_RATE / FRAME_SAMPLES
     amplitude_codes = (2.0 / np.sum(window)) * np.abs(fft_values)
     spectrum_mv = amplitude_codes * calibration.mv_per_code_array(frequencies)
 
-    band = np.flatnonzero((frequencies >= MIN_FREQUENCY) &
-                          (frequencies <= MAX_FREQUENCY))
+    # Accept the FFT bin whose frequency cell overlaps a measurement-band
+    # boundary. At 8.125 MSPS, 10 kHz is not a coherent FFT bin: the nearest
+    # centre is 9.918 kHz even though its cell contains 10 kHz. Excluding that
+    # bin would make a valid boundary-frequency signal disappear before the
+    # subsequent interpolation/refinement stage.
+    band = np.flatnonzero(
+        (frequencies >= MIN_FREQUENCY - 0.5 * bin_hz) &
+        (frequencies <= MAX_FREQUENCY + 0.5 * bin_hz))
     if band.size < 3:
         return _empty_result("分析频带为空", mean_code, clipped,
                              frequencies, spectrum_mv)
@@ -129,6 +136,11 @@ def analyze_frame(samples: np.ndarray, calibration: Calibration,
     non_dc = amplitude_codes[1:]
     dominant_index = int(np.argmax(non_dc)) + 1
     dominant_frequency = float(frequencies[dominant_index])
+    if 0 < dominant_index < amplitude_codes.size - 1:
+        dominant_frequency += _parabolic_offset(
+            amplitude_codes[dominant_index - 1],
+            amplitude_codes[dominant_index],
+            amplitude_codes[dominant_index + 1]) * bin_hz
     strongest_in_band = float(np.max(amplitude_codes[band]))
     dominant_out_of_band = (
         (dominant_frequency < MIN_FREQUENCY or
@@ -152,7 +164,6 @@ def analyze_frame(samples: np.ndarray, calibration: Calibration,
             if len(chosen) == MAX_COMPONENTS:
                 break
     selected = np.asarray(sorted(chosen), dtype=int)
-    bin_hz = SAMPLE_RATE / FRAME_SAMPLES
     time_axis = np.arange(raw.size, dtype=np.float64) / SAMPLE_RATE
     refined = []
     for index in selected:

@@ -4,7 +4,8 @@ module tb_adc_pingpong_bram;
     reg adc_clk = 1'b0;
     reg net_clk = 1'b0;
     reg rst_n = 1'b0;
-    reg [15:0] adc_data = 16'h8001;
+    reg [15:0] sample_data = 16'h0001;
+    reg sample_valid = 1'b1;
     reg capture_req = 1'b0;
     reg [31:0] capture_length = 32'd512;
     reg read_req = 1'b0;
@@ -15,12 +16,13 @@ module tb_adc_pingpong_bram;
     wire [15:0] fifo_data;
     wire [11:0] fifo_data_count;
 
-    always #61.03515625 adc_clk = ~adc_clk; // 8.192 MHz
+    always #3.846153846 adc_clk = ~adc_clk; // 130 MHz processing clock
     always #4 net_clk = ~net_clk;           // 125 MHz
 
-    adc_pingpong_bram #(.BANK_DEPTH(16384), .ADC_OFFSET_BINARY(1)) dut (
+    adc_pingpong_bram #(.BANK_DEPTH(16384)) dut (
         .adc_clk(adc_clk), .net_clk(net_clk), .rst_n(rst_n),
-        .adc_data(adc_data), .capture_req(capture_req),
+        .sample_data(sample_data), .sample_valid(sample_valid),
+        .capture_req(capture_req),
         .capture_length(capture_length), .capture_ack(capture_ack),
         .capture_busy(capture_busy), .read_req(read_req),
         .read_req_ack(read_req_ack), .fifo_rd_en(fifo_rd_en),
@@ -55,7 +57,7 @@ module tb_adc_pingpong_bram;
             @(posedge net_clk); #1;
             fifo_rd_en = 1'b0;
             if (fifo_data !== expected)
-                $fatal(1, "offset-binary conversion/order mismatch: %h", fifo_data);
+                $fatal(1, "filtered sample/order mismatch: %h", fifo_data);
         end
     endtask
 
@@ -68,7 +70,7 @@ module tb_adc_pingpong_bram;
         read_first_word(16'h0001);
 
         // A second completed frame must use the other physical bank.
-        adc_data = 16'h8002;
+        sample_data = 16'h0002;
         request_frame();
         if (dut.completed_bank_adc !== 1'b1) $fatal(1, "bank did not toggle");
         read_first_word(16'h0002);

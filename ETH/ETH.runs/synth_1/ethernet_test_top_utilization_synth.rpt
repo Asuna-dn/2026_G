@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Thu Jul 30 11:02:45 2026
+| Date         : Thu Jul 30 14:05:47 2026
 | Host         : Kirito running 64-bit major release  (build 9200)
 | Command      : report_utilization -file ethernet_test_top_utilization_synth.rpt -pb ethernet_test_top_utilization_synth.pb
 | Design       : ethernet_test_top
@@ -31,11 +31,11 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             | 2557 |     0 |          0 |     20800 | 12.29 |
-|   LUT as Logic          | 2557 |     0 |          0 |     20800 | 12.29 |
+| Slice LUTs*             | 2658 |     0 |          0 |     20800 | 12.78 |
+|   LUT as Logic          | 2658 |     0 |          0 |     20800 | 12.78 |
 |   LUT as Memory         |    0 |     0 |          0 |      9600 |  0.00 |
-| Slice Registers         | 2820 |    16 |          0 |     41600 |  6.78 |
-|   Register as Flip Flop | 2820 |    16 |          0 |     41600 |  6.78 |
+| Slice Registers         | 2837 |    16 |          0 |     41600 |  6.82 |
+|   Register as Flip Flop | 2837 |    16 |          0 |     41600 |  6.82 |
 |   Register as Latch     |    0 |     0 |          0 |     41600 |  0.00 |
 | F7 Muxes                |    5 |     0 |          0 |     16300 |  0.03 |
 | F8 Muxes                |    1 |     0 |          0 |      8150 |  0.01 |
@@ -59,7 +59,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 256   |          Yes |           - |          Set |
 | 2419  |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
-| 145   |          Yes |       Reset |            - |
+| 162   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -158,15 +158,15 @@ Warning! LUT value is adjusted to account for LUT combining.
 |  Ref Name  | Used | Functional Category |
 +------------+------+---------------------+
 | FDCE       | 2419 |        Flop & Latch |
-| LUT2       |  944 |                 LUT |
-| LUT6       |  762 |                 LUT |
-| LUT4       |  540 |                 LUT |
-| LUT3       |  437 |                 LUT |
-| LUT5       |  384 |                 LUT |
-| CARRY4     |  373 |          CarryLogic |
+| LUT2       | 1016 |                 LUT |
+| LUT6       |  791 |                 LUT |
+| LUT4       |  533 |                 LUT |
+| LUT3       |  444 |                 LUT |
+| CARRY4     |  393 |          CarryLogic |
+| LUT5       |  386 |                 LUT |
 | FDPE       |  256 |        Flop & Latch |
-| FDRE       |  145 |        Flop & Latch |
-| LUT1       |  124 |                 LUT |
+| FDRE       |  162 |        Flop & Latch |
+| LUT1       |  142 |                 LUT |
 | IBUF       |   24 |                  IO |
 | RAMB36E1   |   16 |        Block Memory |
 | OBUF       |    9 |                  IO |
@@ -188,6 +188,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 +--------------+------+
 |   Ref Name   | Used |
 +--------------+------+
+| fir_decim_16 |    1 |
 | clk_adc_100M |    1 |
 | clk_200M     |    1 |
 +--------------+------+

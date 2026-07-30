@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Jul 30 13:54:38 2026
+# Process ID: 49712
+# Current directory: Q:/working/2.0_FPGA_Project/5.final/2026_G
+# Command line: vivado.exe -mode batch -source Q:\working\2.0_FPGA_Project\5.final\2026_G\ETH\verify_fir_integration.tcl -notrace
+# Log file: Q:/working/2.0_FPGA_Project/5.final/2026_G/vivado.log
+# Journal file: Q:/working/2.0_FPGA_Project/5.final/2026_G\vivado.jou
+# Running On: Kirito, OS: Windows, CPU Frequency: 3992 MHz, CPU Physical cores: 16, Host memory: 16419 MB
+#-----------------------------------------------------------
+source {Q:\working\2.0_FPGA_Project\5.final\2026_G\ETH\verify_fir_integration.tcl} -notrace

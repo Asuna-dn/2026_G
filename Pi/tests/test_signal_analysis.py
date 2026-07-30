@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -53,7 +54,12 @@ class SignalAnalysisTests(unittest.TestCase):
         samples = self.synthesize([(1_000.0, 8000.0, 0.2)], noise=1.0)
         result = analyze_frame(samples, Calibration())
         self.assertFalse(result.valid)
-        self.assertIn("1.000 kHz", result.reason)
+        self.assertIn("主能量在分析带外", result.reason)
+        match = re.search(r"（([0-9.]+) kHz）", result.reason)
+        self.assertIsNotNone(match, result.reason)
+        measured_hz = float(match.group(1)) * 1000.0
+        self.assertLess(abs(measured_hz - 1_000.0),
+                        SAMPLE_RATE / FRAME_SAMPLES)
 
     def test_small_lower_frequency_spur_is_not_fundamental(self):
         samples = self.synthesize([

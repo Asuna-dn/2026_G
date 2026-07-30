@@ -1,0 +1,16 @@
+130 MSPS FIR decimator coefficient report
+Input sample rate       : 130000000 Hz
+Decimation rate         : 16
+Output sample rate      : 8125000 Hz
+Passband edge           : 500000 Hz
+Stopband edge           : 1000000 Hz
+Requested ripple        : 0.050000 dB
+Measured ripple         : 0.005633 dB
+Requested attenuation   : 70.000 dB
+Measured attenuation    : 70.373 dB
+Filter order            : 1146
+Number of taps          : 1147
+Coefficient width       : 18 bits signed (Q1.17)
+Integer coefficient sum : 131072
+Group delay             : 573 input samples, 4.40769231e-06 s
+16384-point FFT spacing : 495.910644531 Hz

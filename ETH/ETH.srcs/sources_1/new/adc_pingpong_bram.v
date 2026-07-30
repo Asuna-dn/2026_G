@@ -1,19 +1,18 @@
 `timescale 1ns / 1ps
 
-// Two-bank ADC capture memory.
-// Port A captures ADC samples in the 8.192 MHz ADC clock domain. Port B is read
-// by the Ethernet transmitter. A toggle synchronizer publishes each completed
-// bank atomically, so the reader never sees a bank that is still being written.
+// Two-bank filtered-sample capture memory.
+// Port A accepts sample_valid pulses in the 130 MHz ADC/FIR clock domain; the
+// effective data rate is 8.125 MSPS. Port B is read by the Ethernet transmitter.
+// A toggle synchronizer publishes each completed bank atomically, so the reader
+// never sees a bank that is still being written.
 module adc_pingpong_bram #(
-    parameter integer BANK_DEPTH = 16384,
-    // Most parallel ADCs encode bipolar input as offset binary. Set to zero
-    // only when the ADC already outputs 16-bit two's-complement samples.
-    parameter integer ADC_OFFSET_BINARY = 1
+    parameter integer BANK_DEPTH = 16384
 ) (
     input  wire        adc_clk,
     input  wire        net_clk,
     input  wire        rst_n,
-    input  wire [15:0] adc_data,
+    input  wire [15:0] sample_data,
+    input  wire        sample_valid,
 
     input  wire        capture_req,
     input  wire [31:0] capture_length,
@@ -50,16 +49,6 @@ module adc_pingpong_bram #(
         (capture_length_adc_ff2 > BANK_DEPTH) ? BANK_DEPTH :
         capture_length_adc_ff2[BANK_ADDR_WIDTH:0];
 
-    // The LTC2208 CMOS outputs change 1.3 ns to 4.0 ns after the encode edge.
-    // Capture on the falling edge, near the center of the 8.192 MHz data eye,
-    // then write the stable register into BRAM on the following rising edge.
-    wire [15:0] adc_signed_data = ADC_OFFSET_BINARY ?
-        {~adc_data[15], adc_data[14:0]} : adc_data;
-    (* IOB = "TRUE" *) reg [15:0] adc_data_q;
-    always @(negedge adc_clk) begin
-        adc_data_q <= adc_signed_data;
-    end
-
     always @(posedge adc_clk) begin
         if (!rst_n) begin
             capture_req_adc_ff1  <= 1'b0;
@@ -77,7 +66,7 @@ module adc_pingpong_bram #(
     end
 
     wire [BANK_ADDR_WIDTH:0] write_address = {write_bank_adc, write_index_adc};
-    wire write_enable = capture_active_adc;
+    wire write_enable = capture_active_adc && sample_valid;
 
     // Keep registers that directly drive BRAM address/control pins on a
     // synchronous reset. This avoids RAMB async-control DRC warnings.
@@ -95,7 +84,7 @@ module adc_pingpong_bram #(
                 write_index_adc    <= {BANK_ADDR_WIDTH{1'b0}};
                 capture_words_adc  <= requested_words_adc;
                 capture_active_adc <= 1'b1;
-            end else if (capture_active_adc) begin
+            end else if (capture_active_adc && sample_valid) begin
                 if (write_index_adc == capture_words_adc - 1'b1) begin
                     capture_active_adc   <= 1'b0;
                     completed_bank_adc   <= write_bank_adc;
@@ -227,7 +216,7 @@ module adc_pingpong_bram #(
         .addrb          (read_address),
         .clka           (adc_clk),
         .clkb           (net_clk),
-        .dina           (adc_data_q),
+        .dina           (sample_data),
         .doutb          (fifo_data),
         .ena            (write_enable),
         .enb            (1'b1),

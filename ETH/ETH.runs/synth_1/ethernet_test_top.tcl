@@ -70,7 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param xicom.use_bs_reader 1
 set_param ced.repoPaths E:/vivado/donwload/ced_store/Vivado_example_project
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tfgg484-2
@@ -88,7 +87,9 @@ set_property ip_output_repo q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.c
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
+add_files Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/fir_decim_16/fir_130m_decim16_q18.coe
 read_verilog -library xil_defaultlib {
+  Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/adc_fir_decimator.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/adc_pingpong_bram.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/arp_cache.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/rx/arp_rx.v
@@ -97,6 +98,7 @@ read_verilog -library xil_defaultlib {
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/dpram.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/eth_cmd.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/eth_top_v1.v
+  Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/fir_q17_to_int16.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/icmp_reply.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/rx/ip_rx.v
   Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/new/mac/tx/ip_tx.v
@@ -123,6 +125,10 @@ read_ip -quiet Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1
 set_property used_in_implementation false [get_files -all q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/clk_adc_100M/clk_adc_100M/clk_adc_100M_board.xdc]
 set_property used_in_implementation false [get_files -all q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/clk_adc_100M/clk_adc_100M/clk_adc_100M.xdc]
 set_property used_in_implementation false [get_files -all q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/clk_adc_100M/clk_adc_100M/clk_adc_100M_ooc.xdc]
+
+read_ip -quiet Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/fir_decim_16/fir_decim_16/fir_decim_16.xci
+set_property used_in_implementation false [get_files -all q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/fir_decim_16/fir_decim_16/constraints/fir_compiler_v7_2.xdc]
+set_property used_in_implementation false [get_files -all q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.srcs/sources_1/ip/fir_decim_16/fir_decim_16/fir_decim_16_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

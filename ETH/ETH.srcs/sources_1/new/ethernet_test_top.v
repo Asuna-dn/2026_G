@@ -50,7 +50,7 @@ module ethernet_test_top (
     // RGMII input-delay group is calibrated before Ethernet traffic starts.
     wire clk_200mhz;
     wire clk_200m_locked;
-    wire adc_clk_8m192;
+    wire adc_clk_130m;
     wire adc_clk_locked;
     wire idelay_ready;
 
@@ -64,7 +64,7 @@ module ethernet_test_top (
     clk_adc_100M u_clk_adc_100m (
         .clk_in1  (sys_clk),
         .reset    (~rst_n),
-        .clk_out1 (adc_clk_8m192),
+        .clk_out1 (adc_clk_130m),
         .locked   (adc_clk_locked)
     );
 
@@ -77,7 +77,7 @@ module ethernet_test_top (
         .SRTYPE       ("SYNC")
     ) u_adc_clk_forward (
         .Q  (ADC_clk),
-        .C  (adc_clk_8m192),
+        .C  (adc_clk_130m),
         .CE (1'b1),
         .D1 (1'b1),
         .D2 (1'b0),
@@ -156,7 +156,7 @@ module ethernet_test_top (
         .duplex_mode     (1'b1)
     );
 
-    /* ADC capture source: two 16384-word BRAM banks alternate ownership. */
+    /* ADC -> 1 MHz FIR -> 16:1 decimator -> ping-pong capture memory. */
     wire [15:0] fifo_data;
     wire [11:0] fifo_data_count;
     wire        fifo_rd_en;
@@ -166,14 +166,29 @@ module ethernet_test_top (
     wire        read_req_ack;
     wire        ad_sample_ack;
     wire        adc_capture_busy;
+    wire [15:0] filtered_sample_data;
+    wire        filtered_sample_valid;
+    wire        fir_output_clipped;
+    wire        fir_input_not_ready;
 
-    adc_pingpong_bram #(
+    adc_fir_decimator #(
         .ADC_OFFSET_BINARY (1)
-    ) u_adc_pingpong_bram (
-        .adc_clk         (adc_clk_8m192),
-        .net_clk         (gmii_tx_clk),
+    ) u_adc_fir_decimator (
+        .adc_clk         (adc_clk_130m),
         .rst_n           (eth_rst_n & adc_clk_locked),
         .adc_data        (ADC_data),
+        .sample_valid    (filtered_sample_valid),
+        .sample_data     (filtered_sample_data),
+        .output_clipped  (fir_output_clipped),
+        .input_not_ready (fir_input_not_ready)
+    );
+
+    adc_pingpong_bram u_adc_pingpong_bram (
+        .adc_clk         (adc_clk_130m),
+        .net_clk         (gmii_tx_clk),
+        .rst_n           (eth_rst_n & adc_clk_locked),
+        .sample_data     (filtered_sample_data),
+        .sample_valid    (filtered_sample_valid),
         .capture_req     (ad_sample_req),
         .capture_length  (sample_len),
         .capture_ack     (ad_sample_ack),
@@ -225,8 +240,8 @@ module ethernet_test_top (
         .gmii_txd        (gmii_txd)
     );
 
-    // Fixed 16384-point frames at 8.192 MSPS give exactly 500 Hz FFT bins.
-    defparam u_eth_top.cmd_inst.SAMPLE_RATE  = 32'd8192000;
+    // 130 MSPS / 16 = 8.125 MSPS; 16384-point FFT spacing is 495.9106 Hz.
+    defparam u_eth_top.cmd_inst.SAMPLE_RATE  = 32'd8125000;
     defparam u_eth_top.cmd_inst.SAMPLE_DEPTH = 32'd16384;
 
 endmodule

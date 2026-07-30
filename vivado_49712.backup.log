@@ -1,0 +1,70 @@
+#-----------------------------------------------------------
+# Vivado v2022.2 (64-bit)
+# SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+# IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+# Start of session at: Thu Jul 30 13:54:38 2026
+# Process ID: 49712
+# Current directory: Q:/working/2.0_FPGA_Project/5.final/2026_G
+# Command line: vivado.exe -mode batch -source Q:\working\2.0_FPGA_Project\5.final\2026_G\ETH\verify_fir_integration.tcl -notrace
+# Log file: Q:/working/2.0_FPGA_Project/5.final/2026_G/vivado.log
+# Journal file: Q:/working/2.0_FPGA_Project/5.final/2026_G\vivado.jou
+# Running On: Kirito, OS: Windows, CPU Frequency: 3992 MHz, CPU Physical cores: 16, Host memory: 16419 MB
+#-----------------------------------------------------------
+source {Q:\working\2.0_FPGA_Project\5.final\2026_G\ETH\verify_fir_integration.tcl} -notrace
+INFO: [filemgmt 56-3] Default IP Output Path : Could not find the directory 'Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.gen/sources_1'.
+WARNING: [filemgmt 56-3] IPUserFilesDir: Could not find the directory 'Q:/working/2.0_FPGA_Project/5.final/2026_G/ETH/ETH.ip_user_files'.
+Scanning sources...
+Finished scanning sources
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'E:/vivado/Vivado/2022.2/data/ip'.
+open_project: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 1034.211 ; gain = 149.855
+FIR_VERIFY_BEGIN
+TOP=ethernet_test_top
+PART=xc7a35tfgg484-2
+ADC_CLOCK_REQUESTED_MHZ=130.000
+FIR_DECIMATION=16
+FIR_OUTPUT_WIDTH=34
+FIR_INPUT_FIFO=false
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
+| Date         : Thu Jul 30 13:54:56 2026
+| Host         : Kirito running 64-bit major release  (build 9200)
+| Command      : report_ip_status
+------------------------------------------------------------------------------------
+
+IP Status Summary
+
+1. Project IP Status
+--------------------
+Your project uses 3 IP. Some of these IP may have undergone changes in this release of the software. Please review the recommended actions.
+
+More information on the Xilinx versioning policy is available at www.xilinx.com.
+
+Project IP Instances
++---------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| Instance Name | Status     | Recommendation      | Change    | IP Name            | IP      | New Version   | New        | Original Part        |
+|               |            |                     | Log       |                    | Version |               | License    |                      |
++---------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| clk_200M      | Up-to-date | No changes required |  *(1)     | Clocking Wizard    | 6.0     | 6.0 (Rev. 11) | Included   | xc7a35tfgg484-2      |
+|               |            |                     |           |                    | (Rev.   |               |            |                      |
+|               |            |                     |           |                    | 11)     |               |            |                      |
++---------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| clk_adc_100M  | Up-to-date | No changes required |  *(2)     | Clocking Wizard    | 6.0     | 6.0 (Rev. 11) | Included   | xc7a35tfgg484-2      |
+|               |            |                     |           |                    | (Rev.   |               |            |                      |
+|               |            |                     |           |                    | 11)     |               |            |                      |
++---------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+| fir_decim_16  | Up-to-date | No changes required |  *(3)     | FIR Compiler       | 7.2     | 7.2 (Rev. 18) | Included   | xc7a35tfgg484-2      |
+|               |            |                     |           |                    | (Rev.   |               |            |                      |
+|               |            |                     |           |                    | 18)     |               |            |                      |
++---------------+------------+---------------------+-----------+--------------------+---------+---------------+------------+----------------------+
+*(1) e:/vivado/Vivado/2022.2/data/ip/xilinx/clk_wiz_v6_0/doc/clk_wiz_v6_0_changelog.txt
+*(2) e:/vivado/Vivado/2022.2/data/ip/xilinx/clk_wiz_v6_0/doc/clk_wiz_v6_0_changelog.txt
+*(3) e:/vivado/Vivado/2022.2/data/ip/xilinx/fir_compiler_v7_2/doc/fir_compiler_v7_2_changelog.txt
+
+
+INFO: [Vivado 12-4796] No errors or warning reported.
+HDL_SYNTAX_CHECK=PASS
+FIR_VERIFY_END
+INFO: [Common 17-206] Exiting Vivado at Thu Jul 30 13:54:58 2026...
