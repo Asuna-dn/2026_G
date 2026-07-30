@@ -4,3 +4,12 @@
 set_clock_groups -asynchronous \
     -group [get_clocks rgmii_rx_clk] \
     -group [get_clocks clk_out1_clk_adc_100M]
+
+# This XDC is registered as implementation-only and PROCESSING_ORDER LATE, so
+# the Clocking Wizard generated clock exists before these constraints execute.
+# LTC2208 full-rate CMOS data changes 1.3 ns to 4.0 ns after ENC. Include
+# board-skew margin; adc_pingpong_bram captures on the falling edge.
+set_input_delay -clock [get_clocks clk_out1_clk_adc_100M] -min 0.500 \
+    [get_ports {ADC_data[*]}]
+set_input_delay -clock [get_clocks clk_out1_clk_adc_100M] -max 6.000 \
+    [get_ports {ADC_data[*]}]

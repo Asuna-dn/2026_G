@@ -1,7 +1,7 @@
 `timescale 1ns / 1ps
 
 // Two-bank ADC capture memory.
-// Port A captures ADC samples in the 100 MHz ADC clock domain. Port B is read
+// Port A captures ADC samples in the 8.192 MHz ADC clock domain. Port B is read
 // by the Ethernet transmitter. A toggle synchronizer publishes each completed
 // bank atomically, so the reader never sees a bank that is still being written.
 module adc_pingpong_bram #(
@@ -50,12 +50,13 @@ module adc_pingpong_bram #(
         (capture_length_adc_ff2 > BANK_DEPTH) ? BANK_DEPTH :
         capture_length_adc_ff2[BANK_ADDR_WIDTH:0];
 
-    // ADC input register improves the I/O-to-BRAM path and matches the test
-    // project's same-edge sampling model.
+    // The LTC2208 CMOS outputs change 1.3 ns to 4.0 ns after the encode edge.
+    // Capture on the falling edge, near the center of the 8.192 MHz data eye,
+    // then write the stable register into BRAM on the following rising edge.
     wire [15:0] adc_signed_data = ADC_OFFSET_BINARY ?
         {~adc_data[15], adc_data[14:0]} : adc_data;
-    reg [15:0] adc_data_q;
-    always @(posedge adc_clk) begin
+    (* IOB = "TRUE" *) reg [15:0] adc_data_q;
+    always @(negedge adc_clk) begin
         adc_data_q <= adc_signed_data;
     end
 
@@ -123,6 +124,7 @@ module adc_pingpong_bram #(
     reg [BANK_ADDR_WIDTH-1:0] read_index_net;
     reg [BANK_ADDR_WIDTH:0] words_remaining_net;
     reg bank_ready_net;
+    reg capture_req_net_d;
 
     wire completion_event_net = completed_toggle_net_ff2 ^ completed_toggle_net_d;
     wire [BANK_ADDR_WIDTH:0] read_address = {read_bank_net, read_index_net};
@@ -159,11 +161,18 @@ module adc_pingpong_bram #(
             capture_ack        <= 1'b0;
             read_req_ack       <= 1'b0;
             capture_busy       <= 1'b0;
+            capture_req_net_d  <= 1'b0;
         end else begin
             capture_ack  <= 1'b0;
             read_req_ack <= 1'b0;
+            capture_req_net_d <= capture_req;
 
-            if (capture_req)
+            // capture_req remains asserted until its completion pulse has
+            // crossed several controller pipeline stages.  Only its rising
+            // edge starts the busy interval; otherwise the still-high level
+            // would reassert busy one cycle after completion and latch it on
+            // permanently.
+            if (capture_req && !capture_req_net_d)
                 capture_busy <= 1'b1;
 
             if (completion_event_net) begin

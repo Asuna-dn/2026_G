@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "sample_rate": 8192000,
+  "adc_full_scale_mvpp": 2250.0,
+  "zero_code": 0.0,
+  "analog_gain": 1.0,
+  "calibrated": false,
+  "points": []
+}

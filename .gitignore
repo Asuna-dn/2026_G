@@ -1,14 +1,16 @@
 # ------------------------------------------------------------
 # Vivado / FPGA generated files
 # ------------------------------------------------------------
+.Xil/
 *.cache/
 *.hw/
 *.runs/
 *.gen/
 *.sim/
 *.ip_user_files/
-*.srcs/sources_1/ip/
 *.srcs/sim_1/
+managed_build/
+tcl_build/
 
 # Generated Vivado outputs and reports
 *.bit

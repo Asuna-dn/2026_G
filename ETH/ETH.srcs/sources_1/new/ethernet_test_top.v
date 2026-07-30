@@ -50,8 +50,8 @@ module ethernet_test_top (
     // RGMII input-delay group is calibrated before Ethernet traffic starts.
     wire clk_200mhz;
     wire clk_200m_locked;
-    wire clk_100mhz;
-    wire clk_100m_locked;
+    wire adc_clk_8m192;
+    wire adc_clk_locked;
     wire idelay_ready;
 
     clk_200M u_clk_200m (
@@ -64,11 +64,26 @@ module ethernet_test_top (
     clk_adc_100M u_clk_adc_100m (
         .clk_in1  (sys_clk),
         .reset    (~rst_n),
-        .clk_out1 (clk_100mhz),
-        .locked   (clk_100m_locked)
+        .clk_out1 (adc_clk_8m192),
+        .locked   (adc_clk_locked)
     );
 
-    assign ADC_clk = clk_100mhz;
+    // Forward the encode clock through an output DDR register. This keeps the
+    // external ADC clock edge deterministic relative to the internal capture
+    // clock and avoids routing a fabric clock through ordinary output logic.
+    ODDR #(
+        .DDR_CLK_EDGE ("SAME_EDGE"),
+        .INIT         (1'b0),
+        .SRTYPE       ("SYNC")
+    ) u_adc_clk_forward (
+        .Q  (ADC_clk),
+        .C  (adc_clk_8m192),
+        .CE (1'b1),
+        .D1 (1'b1),
+        .D2 (1'b0),
+        .R  (~adc_clk_locked),
+        .S  (1'b0)
+    );
 
     (* IODELAY_GROUP = "rgmii_rx_delay" *)
     IDELAYCTRL u_idelayctrl (
@@ -155,9 +170,9 @@ module ethernet_test_top (
     adc_pingpong_bram #(
         .ADC_OFFSET_BINARY (1)
     ) u_adc_pingpong_bram (
-        .adc_clk         (clk_100mhz),
+        .adc_clk         (adc_clk_8m192),
         .net_clk         (gmii_tx_clk),
-        .rst_n           (eth_rst_n & clk_100m_locked),
+        .rst_n           (eth_rst_n & adc_clk_locked),
         .adc_data        (ADC_data),
         .capture_req     (ad_sample_req),
         .capture_length  (sample_len),
@@ -170,7 +185,7 @@ module ethernet_test_top (
         .fifo_data_count (fifo_data_count)
     );
 
-    eth_top #(
+    eth_top_v1 #(
         .LOCAL_IP_ADDR  (32'hC0A80002),      // 192.168.0.2
         .LOCAL_MAC_ADDR (48'h000A3501FEC0),  // 00:0A:35:01:FE:C0
         .UDP_SRC_PORT   (16'd8080),
@@ -195,6 +210,7 @@ module ethernet_test_top (
         .ad_sample_req   (ad_sample_req),
         .ad_sample_ack   (ad_sample_ack),
         .sample_len      (sample_len),
+        .capture_busy    (adc_capture_busy),
 
         /*
          * GMII接口。
@@ -209,16 +225,8 @@ module ethernet_test_top (
         .gmii_txd        (gmii_txd)
     );
 
-    // G_v0 drives and samples the ADC bus at 100 MHz.
-    defparam u_eth_top.cmd_inst.SAMPLE_RATE  = 32'd100000000;
+    // Fixed 16384-point frames at 8.192 MSPS give exactly 500 Hz FFT bins.
+    defparam u_eth_top.cmd_inst.SAMPLE_RATE  = 32'd8192000;
     defparam u_eth_top.cmd_inst.SAMPLE_DEPTH = 32'd16384;
-
-
-ila_0 ila_0 (
-	.clk(clk_100mhz), // input wire clk
-
-
-	.probe0(ADC_data) // input wire [15:0] probe0
-);
 
 endmodule

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time Raspberry Pi installation for the FPGA waveform viewer.
+# One-time Raspberry Pi installation for the G26A measurement application.
 set -Eeuo pipefail
 
 IFACE="eth0"
@@ -13,9 +13,11 @@ if [[ ! -f "$PROJECT_DIR/fpga_waveform_gui.py" || ! -f "$DESKTOP_FILE" ]]; then
     echo "Expected Pi files are missing from $PROJECT_DIR" >&2
     exit 1
 fi
+sudo apt-get update
+sudo apt-get install -y network-manager python3-pyqt5 python3-pyqtgraph python3-numpy
+
 if ! command -v nmcli >/dev/null 2>&1; then
-    echo "NetworkManager (nmcli) is not installed or active." >&2
-    echo "Run: sudo apt install network-manager" >&2
+    echo "NetworkManager (nmcli) installation failed." >&2
     exit 1
 fi
 
@@ -43,5 +45,6 @@ if [[ "${1:-}" == "--autostart" ]]; then
 fi
 
 echo "Installation complete."
+echo "Installed: PyQt5, pyqtgraph and NumPy."
 echo "Persistent link: $IFACE = $PI_CIDR ($CONNECTION_NAME)"
 echo "Desktop launcher: $DESKTOP_DIR/FPGA_Waveform_Viewer.desktop"

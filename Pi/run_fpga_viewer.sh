@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Terminal launcher for the FPGA waveform GUI.  Network setup is permanent
+# Terminal launcher for the G26A measurement GUI. Network setup is permanent
 # and is performed once by install_pi.sh.
 set -Eeuo pipefail
 
